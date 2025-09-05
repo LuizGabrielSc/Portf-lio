@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Meu Portfólio</title>
+</head>
+
+<body>
+    <div class="particulas"></div>
+
+
+
+      <nav class="navegacao">
+            <ul class="menu">
+                <li>
+                    <a href="#inicio" class="menu-link">Inicio</a>
+                </li>
+                <li>
+                    <a href="#sobre" class="menu-link">Sobre</a>
+                </li>
+                <li>
+                    <a href="#habilidades" class="menu-link">Linguagens</a>
+                </li>
+                <li>
+                    <a href="#projetos"class="menu-link">Projetos</a>
+                </li>
+                <li>
+                    <a href="#contatos"class="menu-link">Contatos</a>
+                </li>
+            </ul>
+      </nav id="inicio" class="cabecalho">
+            
+      <main id="inicio" class="cabecalho">
+                <img src="./img.jpg" alt="Foto de Luiz Gabriel" class="foto-perfil">
+                <h1>Luiz Gabriel</h1>
+                <p class="cabecalho-sub-titulo">Desenvolvedor FrontEnd</p>
+      </main>
+
+      <section id="sobre" class="sobre">
+        <h2 class="sobre-titulo">Sobre Mim</h2>
+        <div class="sobre-caixa">
+            <p class="sobre-paragrafo">Sou desenvolvedor Front-End em constante aprendizado, sempre buscando evoluir minhas habilidades e acompanhar as tendências do setor. Estou em busca de uma oportunidade para aplicar meus conhecimentos, contribuir com projetos reais e continuar crescendo profissionalmente.</p>
+        </div>
+      </section>
+      
+      <section id="habilidades" class="habilidades">
+  <h2 class="habilidades-titulo">Linguagens & Tecnologias</h2>
+  <div class="habilidades-caixa">
+
+    <div class="habilidade">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5" class="habilidade-icone">
+      <p>HTML5</p>
+    </div>
+
+    <div class="habilidade">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3" class="habilidade-icone">
+      <p>CSS3</p>
+    </div>
+
+    <div class="habilidade">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" class="habilidade-icone">
+      <p>JavaScript</p>
+    </div>
+
+    <div class="habilidade">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React" class="habilidade-icone">
+      <p>React</p>
+    </div>
+
+  </div>
+</section>
+
+
+      <section id="projetos" class="projetos">
+        <h2 class="projetos-titulo">Meus Projetos</h2>
+        <div class="projetos-caixa">
+            <div class="projetos-card">
+                <img src="projeto1.png" alt="projeto 1" class="projetos-imagem">
+                <div class="caixa-textos-projetos">
+                <h3 class="info-projetos">Loja De Carros</h3>
+                <P class="paragrafo-projetos">Loja virtual moderna</P>
+                </div>
+            </div>
+            <div class="projetos-card">
+                <img src="projeto2.png" alt="projeto 1" class="projetos-imagem">
+                <div class="caixa-textos-projetos">
+                <h3 class="info-projetos">Pagina De Viagem</h3>
+                <P class="paragrafo-projetos">Pagina interativa</P>
+                </div>
+            </div>
+            <div class="projetos-card">
+                <img src="projeto3.png" alt="projeto 1" class="projetos-imagem">
+                <div class="caixa-textos-projetos">
+                <h3 class="info-projetos">Microsoft</h3>
+                <P class="paragrafo-projetos">Pagina Microsoft</P>
+                </div>
+            </div>
+        </div>
+      </section>
+
+      <section id="contatos" class="contatos">
+        <h2 class="contatos-titulo">Entre em contato</h2>
+
+            <form class="formulario-contato" id="formulario" onsubmit="enviarWhats(event)">
+
+                <div class="grupo-form" class="campo-form">
+                    <input placeholder="Nome" class="campo-form" id="nome">
+                </div>
+
+                <div class="grupo-form">
+                    <textarea class="campo-form" placeholder="Digite sua Mensagem" rows="4" id="mensagem"></textarea>
+                </div>
+                <button type="submit" class="botao-form">Enviar Whatsapp</button>
+            </form>
+        </h2>
+      </section>
+
+    <script>
+  document.getElementById("formulario").addEventListener("submit", function(event) {
+    event.preventDefault(); // evita reload da página
+
+    const nome = document.getElementById('nome').value.trim();
+    const mensagem = document.getElementById('mensagem').value.trim();
+    const telefone = '16993560699';
+
+    // validação simples
+    if (!nome || !mensagem) {
+      alert("Por favor, preencha nome e mensagem antes de enviar.");
+      return;
+    }
+
+    // mensagem começa com "Olá" e o resto é livre
+    const texto = `Olá, ${mensagem}`;
+    const msgformatada = encodeURIComponent(texto);
+
+    const url = `https://wa.me/${telefone}?text=${msgformatada}`;
+    window.open(url, '_blank');
+  });
+</script>
+
+
+
+    </script>
+</body>
+</html>
